@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: lms-dev
+
+resources:
+  - ../../base/namespace
+  - ../../base/backend
+  - ../../base/student-web
+  - ../../base/admin-web
+  - ../../base/ingress
+
+# Image tags are updated by the GitHub Actions deployment workflow.
+images:
+  - name: 110844250998.dkr.ecr.eu-north-1.amazonaws.com/lms-backend
+    newTag: sha-8d9649b
+  - name: 110844250998.dkr.ecr.eu-north-1.amazonaws.com/lms-student-web
+    newTag: sha-e7e52e8
+  - name: 110844250998.dkr.ecr.eu-north-1.amazonaws.com/lms-admin-web
+    newTag: sha-382fbae
